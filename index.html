@@ -62,7 +62,19 @@
 .section h2{letter-spacing:-.04em;text-wrap:balance}
 .services-grid{gap:16px;counter-reset:item;grid-template-columns:repeat(4,minmax(0,1fr))}
 .service-card{counter-increment:item;border:1px solid #dae4dc;box-shadow:none;border-radius:14px;padding:24px}
-.service-card::before{content:counter(item,decimal-leading-zero);position:absolute;right:22px;top:28px;color:#52746e;font:italic 22px Georgia,serif}
+.needs:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.services .section-head{margin-bottom:24px}
+.needs button{background:white;border:1px solid #bfd6cd;border-radius:30px;padding:11px 18px;color:#123844;font:600 .92rem Inter,sans-serif;cursor:pointer}
+.needs button:hover{border-color:#00755d}
+.needs button[aria-pressed=true]{background:#092e3b;color:white;border-color:#092e3b}
+.service-card[hidden]{display:none}
+.outcome{font-size:.83rem;font-weight:600;color:#006951;line-height:1.35}
+.service-card .outcome+h3{margin-top:-6px;font-size:1.13rem}
+.inquire{display:flex;align-items:center;justify-content:center;gap:6px;background:#006951;color:white;font-size:.84rem;font-weight:600;border-radius:9px;padding:13px 5px;text-align:center}
+.inquire:hover,.inquire:focus-visible{background:#092e3b;color:white}
+.inquire .icon{width:18px;height:18px}
+@media(min-width:901px){.services .filtered{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}.filtered .service-card{padding:30px}}
+@media(max-width:600px){.needs:not([hidden]){display:grid;grid-template-columns:1fr 1fr}.needs button{font-size:.81rem;padding:12px 4px}.needs button:first-child{grid-column:1/-1}}
 .services .service-card .service-icon,.about-chip{border-radius:50%;background:#ddf7eb;color:#006951}
 .service-card h3{letter-spacing:-.025em}
 .service-card:hover{border-color:#71baaa}
@@ -201,36 +213,22 @@
     <div class="container">
       <div class="section-head center reveal">
         <p class="section-tag">Servicios</p>
-        <h2>Soluciones administrativas para cada necesidad</h2>
-        <p>Compara los servicios y elige el que necesita tu empresa. Todos los precios están en pesos colombianos.</p>
+        <h2>¿Qué necesita tu empresa hoy?</h2>
+        <p>Elige tu objetivo para comparar dos opciones y consultar por WhatsApp la que más te interese.</p>
       </div>
 
-      <div class="services-grid">
+      <div class="needs" role="group" aria-label="Filtrar por objetivo" hidden>
+        <button type="button" aria-pressed="true" data-filter="0">Ver todos</button>
+        <button type="button" aria-pressed="false" data-filter="1">Resolver dudas</button>
+        <button type="button" aria-pressed="false" data-filter="2">Ordenar procesos</button>
+        <button type="button" aria-pressed="false" data-filter="3">Preparar al equipo</button>
+        <button type="button" aria-pressed="false" data-filter="4">Ahorrar tiempo</button>
+      </div>
+      <div class="services-grid" aria-live="polite">
 
-        <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-bulb"/></svg></div>
-          <h3>Consultoría Administrativa</h3>
-          <ul class="features">
-            <li>Varias reuniones de trabajo</li>
-            <li>Análisis de problemas administrativos</li>
-            <li>Búsqueda conjunta de soluciones</li>
-          </ul>
-          <strong class="price">$400.000 <small>COP</small></strong>
-        </article>
-
-        <article class="service-card reveal d1">
-          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-clipboard"/></svg></div>
-          <h3>Planes Administrativos</h3>
-          <ul class="features">
-            <li>Plan a la medida de tu negocio</li>
-            <li>Organización y control de procesos</li>
-            <li>Acciones para impulsar el crecimiento</li>
-          </ul>
-          <strong class="price">$1.000.000 <small>COP</small></strong>
-        </article>
-
-        <article class="service-card reveal d2">
+        <article class="service-card" data-need="1">
           <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg></div>
+          <span class="outcome">Aclarar una duda puntual</span>
           <h3>Asesoría Administrativa</h3>
           <ul class="features">
             <li>Una sola reunión</li>
@@ -238,32 +236,23 @@
             <li>Respuestas a tus dudas administrativas</li>
           </ul>
           <strong class="price">$50.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Asesor%C3%ADa%20Administrativa%20por%20%2450.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Asesoría Administrativa"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
         </article>
-
-        <article class="service-card reveal d3">
-          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-cpu"/></svg></div>
-          <h3>Sistemas Administrativos</h3>
+        <article class="service-card" data-need="1">
+          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-bulb"/></svg></div>
+          <span class="outcome">Resolver un problema de fondo</span>
+          <h3>Consultoría Administrativa</h3>
           <ul class="features">
-            <li>Diseño según las necesidades de tu empresa</li>
-            <li>Desarrollo de herramientas tecnológicas</li>
-            <li>Gestión de procesos administrativos</li>
+            <li>Varias reuniones de trabajo</li>
+            <li>Análisis de problemas administrativos</li>
+            <li>Búsqueda conjunta de soluciones</li>
           </ul>
-          <strong class="price">$3.000.000 <small>COP</small></strong>
+          <strong class="price">$400.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Consultor%C3%ADa%20Administrativa%20por%20%24400.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Consultoría Administrativa"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
         </article>
-
-        <article class="service-card reveal">
-          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-cap"/></svg></div>
-          <h3>Capacitación Administrativa</h3>
-          <ul class="features">
-            <li>Formación para tu equipo</li>
-            <li>Buenas prácticas administrativas</li>
-            <li>Técnicas para mejorar la productividad</li>
-          </ul>
-          <strong class="price">$100.000 <small>COP</small></strong>
-        </article>
-
-        <article class="service-card reveal d1">
+        <article class="service-card" data-need="2">
           <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg></div>
+          <span class="outcome">Detectar fallas y riesgos</span>
           <h3>Auditorías Administrativas</h3>
           <ul class="features">
             <li>Revisión de procesos internos</li>
@@ -271,10 +260,35 @@
             <li>Identificación de oportunidades de mejora</li>
           </ul>
           <strong class="price">$100.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Auditor%C3%ADas%20Administrativas%20por%20%24100.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Auditorías Administrativas"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
         </article>
-
-        <article class="service-card reveal d2">
+        <article class="service-card" data-need="2">
+          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-clipboard"/></svg></div>
+          <span class="outcome">Definir cómo crecer</span>
+          <h3>Planes Administrativos</h3>
+          <ul class="features">
+            <li>Plan a la medida de tu negocio</li>
+            <li>Organización y control de procesos</li>
+            <li>Acciones para impulsar el crecimiento</li>
+          </ul>
+          <strong class="price">$1.000.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Planes%20Administrativos%20por%20%241.000.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Planes Administrativos"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
+        </article>
+        <article class="service-card" data-need="3">
+          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-cap"/></svg></div>
+          <span class="outcome">Mejorar hábitos de trabajo</span>
+          <h3>Capacitación Administrativa</h3>
+          <ul class="features">
+            <li>Formación para tu equipo</li>
+            <li>Buenas prácticas administrativas</li>
+            <li>Técnicas para mejorar la productividad</li>
+          </ul>
+          <strong class="price">$100.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Capacitaci%C3%B3n%20Administrativa%20por%20%24100.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Capacitación Administrativa"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
+        </article>
+        <article class="service-card" data-need="3">
           <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-support"/></svg></div>
+          <span class="outcome">Poner en marcha mejoras</span>
           <h3>Acompañamiento Administrativo</h3>
           <ul class="features">
             <li>Orientación paso a paso</li>
@@ -282,10 +296,11 @@
             <li>Seguimiento durante el proceso</li>
           </ul>
           <strong class="price">$300.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Acompa%C3%B1amiento%20Administrativo%20por%20%24300.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Acompañamiento Administrativo"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
         </article>
-
-        <article class="service-card reveal d3">
+        <article class="service-card" data-need="4">
           <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-repeat"/></svg></div>
+          <span class="outcome">Delegar tareas del día a día</span>
           <h3>Outsourcing Administrativo</h3>
           <ul class="features">
             <li>Delegación de tareas administrativas</li>
@@ -293,6 +308,19 @@
             <li>Más tiempo para tu actividad principal</li>
           </ul>
           <strong class="price">$2.000.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Outsourcing%20Administrativo%20por%20%242.000.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Outsourcing Administrativo"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
+        </article>
+        <article class="service-card" data-need="4">
+          <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-cpu"/></svg></div>
+          <span class="outcome">Usar tecnología a medida</span>
+          <h3>Sistemas Administrativos</h3>
+          <ul class="features">
+            <li>Diseño según las necesidades de tu empresa</li>
+            <li>Desarrollo de herramientas tecnológicas</li>
+            <li>Gestión de procesos administrativos</li>
+          </ul>
+          <strong class="price">$3.000.000 <small>COP</small></strong>
+          <a class="inquire" href="https://wa.me/573160537674?text=Hola%2C%20Consultorio%20Admin.%20Me%20interesa%20el%20servicio%20de%20Sistemas%20Administrativos%20por%20%243.000.000%20COP.%20%C2%BFC%C3%B3mo%20puedo%20contratarlo%3F" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre Sistemas Administrativos"><svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>Consultar por WhatsApp</a>
         </article>
 
       </div>
@@ -388,5 +416,20 @@
 </a>
 
 <script src="assets/js/script.js?v=2"></script>
+<script>
+(() => {
+  const filters = document.querySelector('.needs');
+  const grid = document.querySelector('.services-grid');
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const choice = button.dataset.filter;
+    for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+    grid.classList.toggle('filtered', choice !== '0');
+    for (const card of grid.children) card.hidden = choice !== '0' && card.dataset.need !== choice;
+  });
+})();
+</script>
 </body>
 </html>
