@@ -37,9 +37,17 @@
 .hero-sub{color:#d3e6e6;max-width:47ch}
 .hero-actions{margin:0;gap:12px;align-items:center}
 .hero-actions .btn{font-size:.95rem;padding:16px 18px;line-height:1.3;text-align:center}
-.hero-actions .btn-book,.contact .btn{background:var(--mint);color:#072e3c}
-.hero-actions .btn-book:hover,.contact .btn:hover{background:#b3ffdc;transform:translateY(-2px)}
-.btn-book svg{flex:none}
+.contact .btn{background:var(--mint);color:#072e3c}
+.contact .btn:hover{background:#b3ffdc;transform:translateY(-2px)}
+.diagnostico{box-sizing:border-box;width:min(100%,490px);padding:clamp(20px,4vw,32px);background:#fffdfa;border-radius:20px;color:#082e40;font-size:clamp(16px,1.43.2vw,19px);line-height:1.45;margin:auto;text-align:left;box-shadow:0 18px 44px #00151d30}
+.diagnostico strong{display:flex;align-items:center;gap:16px;letter-spacing:1.5px;font-size:15px}
+.diagnostico svg{background:#c7fae7;border-radius:12px;padding:12px}
+.diagnostico h2{font:bold clamp(28px,3.2vw,40px)/1.12 Arial,sans-serif;letter-spacing:-1px;margin:18px 0 10px;color:inherit}
+.diagnostico ul{list-style:none;margin:24px 0 30px;padding:0}
+.diagnostico li{display:flex;gap:16px;margin:9px 0}
+.diagnostico li:not(.tiempo):before{content:"";width:16px;height:8px;border:solid #10857d;border-width:0 0 4px 4px;transform:rotate(-45deg);margin:4px;flex:none}
+.diagnostico .btn-book{width:100%;border:0;border-radius:12px;white-space:normal;padding:16px 8px;background:#51e5b6;color:inherit;font:700 19px Arial;cursor:pointer}
+.diagnostico .btn-book:hover{background:#76efcb}
 .hero-actions .btn-whatsapp{background:transparent;border:1px solid #83a9ac}
 .hero-actions .btn-whatsapp:hover,.hero-actions .btn-ghost:hover{background:#ffffff19;box-shadow:none}
 .hero-actions .btn-ghost{background:none;color:white;border:none;padding:10px 0;flex-basis:100%;justify-content:flex-start;gap:12px}
@@ -166,12 +174,6 @@
         <h1>¿Tu empresa tiene <span class="highlight">problemas de administración</span>?</h1>
         <p class="hero-sub">Consultoría y asesoría administrativa para ordenar procesos, mejorar el control y hacer más eficiente tu empresa.</p>
         <div class="hero-actions">
-          <a class="btn btn-lg btn-book" href="https://calendar.app.google/tWszhRQEo6YjMx1m9" target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/>
-            </svg>
-            Reserva un diagnóstico inicial gratuito
-          </a>
           <a class="btn btn-whatsapp btn-lg" href="https://wa.me/573160537674?text=Hola%20Consultorio%20Admin%2C%20me%20gustar%C3%ADa%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener">
             <svg class="icon icon-fill" aria-hidden="true"><use href="#ic-wa"/></svg>
             Hablar por WhatsApp
@@ -180,32 +182,13 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal d1" aria-hidden="true">
-        <div class="dash-card">
-          <div class="dash-top">
-            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
-            <span class="dash-title">Panel administrativo</span>
-          </div>
-          <div class="dash-body">
-            <div class="dash-stats">
-              <div class="stat"><small>Planificación</small><span class="meter"><i style="width:78%"></i></span></div>
-              <div class="stat"><small>Control</small><span class="meter"><i style="width:86%"></i></span></div>
-              <div class="stat"><small>Seguimiento</small><span class="meter"><i style="width:64%"></i></span></div>
-            </div>
-            <div class="dash-chart">
-              <span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span><span class="bar b4"></span><span class="bar b5"></span><span class="bar b6"></span>
-            </div>
-          </div>
-        </div>
-        <div class="float-card fc-1">
-          <span class="fc-icon fc-icon-green"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg></span>
-          Procesos organizados
-        </div>
-        <div class="float-card fc-2">
-          <span class="fc-icon fc-icon-blue"><svg class="icon" aria-hidden="true"><use href="#ic-chart"/></svg></span>
-          Control y claridad
-        </div>
-      </div>
+      <section class="diagnostico">
+      <strong><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v4m10-4v4M3 9h18M9 15l2 2 4-4"/></svg>SESIÓN GRATUITA</strong>
+      <h2>Diagnóstico inicial</h2>
+      Cuéntanos qué está frenando a tu empresa.
+      <ul><li>Revisamos tus procesos actuales</li><li>Definimos qué mejorar primero</li><li class="tiempo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10857d" stroke-width="2" style="padding:0;background:none;margin:0 2px"><circle cx="12" cy="12" r="10"/><path d="M12 5v7h5"/></svg>Duración: 30 minutos</li></ul>
+      <a class="btn btn-lg btn-book" href="https://calendar.app.google/tWszhRQEo6YjMx1m9" target="_blank" rel="noopener">Reservar reunión <span aria-hidden="true">→</span></a>
+      </section>
     </div>
   </section>
 
